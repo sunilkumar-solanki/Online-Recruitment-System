@@ -1,0 +1,35 @@
+.application-card {
+  min-height: 110px;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0d0d2b;
+  border: 1px solid #25254a;
+  border-radius: 12px;
+}
+.application-card:hover {
+  border-color: #7c3aed;
+}
+.application-card h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+.application-card p {
+  color: #b8b8d1;
+  font-size: 14px;
+}
+.status {
+  padding: 7px 15px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.status.pending {
+  background: rgba(168, 85, 247, 0.15);
+  color: #a855f7;
+}
+.status.shortlisted {
+  background: rgba(59, 130, 246, 0.15);
+  color: #3b82f6;
+}

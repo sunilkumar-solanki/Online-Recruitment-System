@@ -1,0 +1,41 @@
+.job-card {
+  min-height: 130px;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0d0d2b;
+  border: 1px solid #25254a;
+  border-radius: 12px;
+  transition: 0.2s;
+}
+.job-card:hover {
+  border-color: #7c3aed;
+  transform: translateY(-2px);
+}
+.job-card h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+.job-location {
+  color: #b8b8d1;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.job-salary {
+  color:  #47ef42;
+  font-size: 14px;
+}
+.apply-button {
+  padding: 11px 25px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #6d28d9, #8b5cf6);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.apply-button:hover {
+  background: #8b5cf6;
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.3);
+}

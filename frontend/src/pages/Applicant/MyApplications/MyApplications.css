@@ -1,0 +1,29 @@
+.applications-page {
+  min-height: 100vh;
+  background: #05051a;
+  color: white;
+}
+.applications-content {
+  padding-top: 50px;
+  padding-bottom: 40px;
+  padding-left: 250px;
+  padding-right: 250px;
+}
+.page-heading h2{
+  font-size: 30px;
+  margin-bottom: 10px;
+ }
+.page-heading p{
+  color: #B8B8D1;
+}
+.applications-section{
+  margin-top: 30px;
+}
+.applications-section h2{
+  margin-bottom: 20px;
+}
+.applications-container{
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

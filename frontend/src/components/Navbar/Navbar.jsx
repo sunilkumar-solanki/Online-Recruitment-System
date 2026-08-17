@@ -1,7 +1,9 @@
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 function Navbar() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const isJobsActive = location.pathname.startsWith("/applicant/job");
   return (
     <nav className="applicant-navbar">
       <div className="applicant-logo">
@@ -15,7 +17,7 @@ function Navbar() {
       <div className="applicant-nav-links">
         <NavLink
           to="/applicant/jobs"
-          className={({ isActive }) => (isActive ? "active" : "")}
+          className={isJobsActive ? "active" : ""}
         >
           Jobs
         </NavLink>

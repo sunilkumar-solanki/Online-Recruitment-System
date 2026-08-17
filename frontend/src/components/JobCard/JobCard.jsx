@@ -1,6 +1,11 @@
+import { useNavigate } from "react-router-dom";
 import "./JobCard.css";
 
 function JobCard({ job }) {
+  const navigate = useNavigate();
+  function handleApply(){
+    navigate(`/applicant/job/${job.id}`);
+  }
   return (
     <div className="job-card">
       <div>
@@ -8,8 +13,8 @@ function JobCard({ job }) {
         <p className="job-location">{job.location}</p>
         <p className="job-salary">{job.salary}</p>
       </div>
-      <button className="apply-button">
-        Apply
+      <button className="apply-button" onClick={handleApply}>
+        View Details
       </button>
     </div>
   );

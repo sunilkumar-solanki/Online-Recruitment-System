@@ -2,18 +2,12 @@ import { useEffect, useState } from "react";
 import "./MyApplications.css";
 import Navbar from "../../../components/Navbar/Navbar";
 import ApplicationCard from "../../../components/ApplicationCard/ApplicationCard";
+import { api } from "../../../data/api";
 
 function MyApplications() {
   const [applications, setApplications] = useState([]);
   useEffect(() => {
-    const storedUser = localStorage.getItem("loggedInUser");
-    const loggedInUser = storedUser ? JSON.parse(storedUser) : null;
-    const storedApplications =
-      JSON.parse(localStorage.getItem("applications")) || [];
-    const userApplications = storedApplications.filter(
-      (application) => application.applicantId === loggedInUser?.email,
-    );
-    setApplications(userApplications);
+    api("/applications/my-applications").then(({ applications: data }) => setApplications(data)).catch(() => setApplications([]));
   }, []);
 
   return (
@@ -30,9 +24,9 @@ function MyApplications() {
             {applications.length > 0 ? (
               applications.map((app) => (
                 <ApplicationCard
-                  key={app.id}
-                  title={app.title}
-                  date={app.date}
+                  key={app._id}
+                  title={app.job?.title}
+                  date={new Date(app.createdAt).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}
                   status={app.status}
                 />
               ))

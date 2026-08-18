@@ -4,7 +4,7 @@ import "./JobCard.css";
 function JobCard({ job }) {
   const navigate = useNavigate();
   function handleApply(){
-    navigate(`/applicant/job/${job.id}`);
+    navigate(`/applicant/job/${job._id}`);
   }
   return (
     <div className="job-card">

@@ -1,13 +1,14 @@
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Navbar from "../../../components/Navbar/Navbar";
-import { getJobs } from "../../../data/jobStorage";
+import { api, getSession } from "../../../data/api";
 import "./Apply.css";
 
 function Apply() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const jobs = getJobs();
-  const job = jobs.find((job) => job.id === Number(id));
+  const [job, setJob] = useState(null);
+  useEffect(() => { api(`/jobs/${id}`).then(({ job: data }) => setJob(data)).catch(() => setJob(null)); }, [id]);
 
   if (!job) {
     return (
@@ -23,49 +24,11 @@ function Apply() {
     );
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
     const formData = new FormData(event.target);
-    const storedUser = localStorage.getItem("loggedInUser");
-    const loggedInUser = storedUser ? JSON.parse(storedUser) : null;
-    const storedApplications = localStorage.getItem("applications");
-    const applications = storedApplications
-      ? JSON.parse(storedApplications)
-      : [];
-    const alreadyApplied = applications.some(
-      (application) =>
-        application.jobId === job.id &&
-        application.applicantId === loggedInUser?.email,
-    );
-    if (alreadyApplied) {
-      alert("You have already applied for this job.");
-      return;
-    }
     const resumeFile = formData.get("resume");
-    const newApplication = {
-      id: Date.now(),
-      applicantName: formData.get("name"),
-      email: formData.get("email"),
-      phone: formData.get("phone"),
-      education: formData.get("education"),
-      experience: formData.get("experience"),
-      resumeName: resumeFile?.name || "",
-      jobId: job.id,
-      title: job.title,
-      location: job.location,
-      salary: job.salary,
-      applicantId: loggedInUser?.email || null,
-      date: new Date().toLocaleDateString("en-GB", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      }),
-      status: "Pending",
-    };
-    applications.push(newApplication);
-    localStorage.setItem("applications", JSON.stringify(applications));
-    alert("Application submitted successfully!");
-    navigate("/applicant/applications");
+    try { await api("/applications", { method: "POST", body: JSON.stringify({ jobId: job._id, phone: formData.get("phone"), education: formData.get("education"), experience: formData.get("experience"), resumeName: resumeFile?.name || "" }) }); alert("Application submitted successfully!"); navigate("/applicant/applications"); } catch (err) { alert(err.message); }
   }
 
   return (
@@ -74,7 +37,7 @@ function Apply() {
       <div className="apply-content">
         <button
           className="back-button"
-          onClick={() => navigate(`/applicant/job/${job.id}`)}
+          onClick={() => navigate(`/applicant/job/${job._id}`)}
         >
           <span>&larr;</span> Back to Job Details
         </button>
@@ -168,7 +131,7 @@ function Apply() {
             <button
               type="button"
               className="cancel-button"
-              onClick={() => navigate(`/applicant/job/${job.id}`)}
+              onClick={() => navigate(`/applicant/job/${job._id}`)}
             >
               Cancel
             </button>

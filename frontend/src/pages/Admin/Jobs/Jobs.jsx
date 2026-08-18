@@ -2,13 +2,13 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../../../components/Navbar/Navbar";
 import "./Jobs.css";
-import { getJobs, saveJobs } from "../../../data/jobStorage";
+import { api } from "../../../data/api";
 
 function Jobs() {
   const navigate = useNavigate();
   const [jobs, setJobs] = useState([]);
   useEffect(() => {
-    setJobs(getJobs());
+    api("/jobs").then(({ jobs: data }) => setJobs(data)).catch(() => setJobs([]));
   }, []);
   function handleDelete(id) {
     const confirmDelete = window.confirm(
@@ -17,9 +17,7 @@ function Jobs() {
     if (!confirmDelete) {
       return;
     }
-    const updatedJobs = jobs.filter((job) => job.id !== id);
-    setJobs(updatedJobs);
-    saveJobs(updatedJobs);
+    api(`/jobs/${id}`, { method: "DELETE" }).then(() => setJobs((current) => current.filter((job) => job._id !== id))).catch((err) => alert(err.message));
   }
 
   return (
@@ -40,7 +38,7 @@ function Jobs() {
         </div>
         <div className="admin-jobs-list">
           {jobs.map((job) => (
-            <div className="admin-job-card" key={job.id}>
+            <div className="admin-job-card" key={job._id}>
               <div className="admin-job-info">
                 <h3>{job.title}</h3>
                 <p className="admin-job-location">{job.location}</p>
@@ -49,21 +47,21 @@ function Jobs() {
               <div className="admin-job-actions">
                 <button
                   className="view-job-button"
-                  onClick={() => navigate(`/admin/jobs/details/${job.id}`)}
+                  onClick={() => navigate(`/admin/jobs/details/${job._id}`)}
                 >
                   View Details
                 </button>
 
                 <button
                   className="edit-job-button"
-                  onClick={() => navigate(`/admin/jobs/edit/${job.id}`)}
+                  onClick={() => navigate(`/admin/jobs/edit/${job._id}`)}
                 >
                   Edit
                 </button>
 
                 <button
                   className="delete-job-button"
-                  onClick={() => handleDelete(job.id)}
+                  onClick={() => handleDelete(job._id)}
                 >
                   Delete
                 </button>

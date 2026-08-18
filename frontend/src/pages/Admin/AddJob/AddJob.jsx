@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../../../components/Navbar/Navbar";
-import { getJobs, saveJobs } from "../../../data/jobStorage";
+import { api } from "../../../data/api";
 import "./AddJob.css";
 
 function AddJob() {
@@ -12,22 +12,9 @@ function AddJob() {
   const [description, setDescription] = useState("");
   const [requirements, setRequirements] = useState("");
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    const jobs = getJobs();
-    const newJob = {
-      id: Date.now(),
-      title,
-      location,
-      salary,
-      description,
-      requirements: requirements
-        .split("\n")
-        .filter((item) => item.trim() !== ""),
-    };
-    const updatedJobs = [...jobs, newJob];
-    saveJobs(updatedJobs);
-    navigate("/admin/jobs");
+    try { await api("/jobs", { method: "POST", body: JSON.stringify({ title, location, salary, description, requirements: requirements.split("\n").filter((item) => item.trim()) }) }); navigate("/admin/jobs"); } catch (err) { alert(err.message); }
   }
 
   return (

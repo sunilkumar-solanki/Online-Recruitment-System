@@ -1,5 +1,6 @@
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import "./Navbar.css";
+import { clearSession } from "../../data/api";
 function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -8,7 +9,7 @@ function Navbar() {
   const isAdmin = user?.role === "Admin";
   const isJobsActive = location.pathname.startsWith("/applicant/job");
   function handleLogout() {
-    localStorage.removeItem("loggedInUser");
+    clearSession();
     navigate("/");
   }
   return (

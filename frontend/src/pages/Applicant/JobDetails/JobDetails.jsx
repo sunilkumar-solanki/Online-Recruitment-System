@@ -1,13 +1,14 @@
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Navbar from "../../../components/Navbar/Navbar";
 import "./JobDetails.css";
-import { getJobs } from "../../../data/jobStorage";
+import { api } from "../../../data/api";
 
 function JobDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const jobs = getJobs();
-  const job = jobs.find((job) => job.id === Number(id));
+  const [job, setJob] = useState(null);
+  useEffect(() => { api(`/jobs/${id}`).then(({ job: data }) => setJob(data)).catch(() => setJob(null)); }, [id]);
   if (!job) {
     return (
       <div className="job-details-page">
@@ -39,7 +40,7 @@ function JobDetails() {
           </div>
           <button
             className="apply-now-button"
-            onClick={() => navigate(`/applicant/job/${job.id}/apply`)}
+            onClick={() => navigate(`/applicant/job/${job._id}/apply`)}
           >
             Apply Now
           </button>

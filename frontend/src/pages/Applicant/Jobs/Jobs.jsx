@@ -1,5 +1,5 @@
 import "./Jobs.css";
-import { getJobs } from "../../../data/jobStorage";
+import { api } from "../../../data/api";
 import JobCard from "../../../components/JobCard/JobCard";
 import Navbar from "../../../components/Navbar/Navbar";
 import { useEffect, useState } from "react";
@@ -9,7 +9,7 @@ function Jobs() {
   const [searchText, setSearchText] = useState("");
   const [jobs, setJobs] = useState([]);
   useEffect(() => {
-    setJobs(getJobs());
+    api("/jobs").then(({ jobs }) => setJobs(jobs)).catch(() => setJobs([]));
   }, []);
   const filteredJobs = jobs.filter((job) => {
     const text = searchText.toLowerCase();
@@ -47,7 +47,7 @@ function Jobs() {
           <h2>Available Jobs</h2>
           <div className="jobs-container">
             {filteredJobs.length > 0 ? (
-              filteredJobs.map((job) => <JobCard key={job.id} job={job} />)
+              filteredJobs.map((job) => <JobCard key={job._id} job={job} />)
             ) : (
               <p className="no-jobs">No jobs found.</p>
             )}

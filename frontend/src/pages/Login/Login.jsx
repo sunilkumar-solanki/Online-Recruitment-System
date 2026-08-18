@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import "./Login.css";
 import { Briefcase, Users, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
+import { api, setSession } from "../../data/api";
 function Login() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
@@ -19,31 +20,19 @@ function Login() {
       navigate("/applicant/jobs", { replace: true });
     }
   }, [navigate]);
-  function handleLogin(event) {
+  async function handleLogin(event) {
     event.preventDefault();
-    let user = null;
-    if (email === "applicant@hirehub.com" && password === "applicant123") {
-      user = {
-        name: "Sunil",
-        role: "Applicant",
-        email: email,
-      };
-    } else if (email === "admin@hirehub.com" && password === "admin123") {
-      user = {
-        name: "Admin",
-        role: "Admin",
-        email: email,
-      };
-    } else {
-      setError("Invalid email or password.");
-      return;
-    }
-    localStorage.setItem("loggedInUser", JSON.stringify(user));
+    try {
+      const result = await api("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
+      setSession(result);
+      const user = result.user;
     if (user.role === "Admin") {
       navigate("/admin/dashboard");
     } else {
       navigate("/applicant/jobs");
     }
+    }
+    catch (err) { setError(err.message); }
   }
   return (
     <div className="login-page">

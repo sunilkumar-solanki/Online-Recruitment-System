@@ -1,0 +1,13 @@
+require("dotenv").config();
+const express = require("express");
+const cors = require("cors");
+const { connectDatabase } = require("./config/db");
+const { notFound, errorHandler } = require("./middleware/errorMiddleware");
+const app = express();
+app.use(cors({ origin: process.env.FRONTEND_URL || "http://localhost:5173" }));
+app.use(express.json());
+app.get("/api/health", (req, res) => res.json({ success: true, message: "HireHub API is running" }));
+app.use("/api/auth", require("./routes/authRoutes")); app.use("/api/jobs", require("./routes/jobRoutes")); app.use("/api/applications", require("./routes/applicationRoutes")); app.use("/api/admin", require("./routes/adminRoutes")); app.use("/api/users", require("./routes/userRoutes"));
+app.use(notFound); app.use(errorHandler);
+const port = process.env.PORT || 5000;
+connectDatabase().then(() => app.listen(port, () => console.log(`Server running on port ${port}`))).catch((error) => { console.error("MySQL connection failed:", error.message); process.exit(1); });

@@ -1,8 +1,50 @@
 import { useNavigate } from "react-router-dom";
 import "./Login.css";
 import { Briefcase, Users, ShieldCheck } from "lucide-react";
+import { useEffect, useState } from "react";
 function Login() {
   const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  useEffect(() => {
+    const storedUser = localStorage.getItem("loggedInUser");
+    if (!storedUser) {
+      return;
+    }
+    const user = JSON.parse(storedUser);
+    if (user.role === "Admin") {
+      navigate("/admin/dashboard", { replace: true });
+    } else if (user.role === "Applicant") {
+      navigate("/applicant/jobs", { replace: true });
+    }
+  }, [navigate]);
+  function handleLogin(event) {
+    event.preventDefault();
+    let user = null;
+    if (email === "applicant@hirehub.com" && password === "applicant123") {
+      user = {
+        name: "Sunil",
+        role: "Applicant",
+        email: email,
+      };
+    } else if (email === "admin@hirehub.com" && password === "admin123") {
+      user = {
+        name: "Admin",
+        role: "Admin",
+        email: email,
+      };
+    } else {
+      setError("Invalid email or password.");
+      return;
+    }
+    localStorage.setItem("loggedInUser", JSON.stringify(user));
+    if (user.role === "Admin") {
+      navigate("/admin/dashboard");
+    } else {
+      navigate("/applicant/jobs");
+    }
+  }
   return (
     <div className="login-page">
       <div className="login-left-part">
@@ -57,19 +99,27 @@ function Login() {
           <p className="login-box-subtitle">
             Login to your account to continue
           </p>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              navigate("/applicant/jobs");
-            }}
-          >
+          <form onSubmit={handleLogin}>
             <label htmlFor="">Email Address</label>
-            <input type="email" placeholder="Enter your email" />
+            <input
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              required
+            />
             <label htmlFor="">Password</label>
-            <input type="password" placeholder="Enter your password" />
+            <input
+              type="password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              required
+            />
             <a href="" className="login-box-forgot-pass">
               Forgot Password?
             </a>
+            {error && <p className="login-error">{error}</p>}
             <button type="submit" className="login-button">
               Login
             </button>

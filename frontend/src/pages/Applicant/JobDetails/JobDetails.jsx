@@ -1,12 +1,13 @@
 import { useNavigate, useParams } from "react-router-dom";
 import Navbar from "../../../components/Navbar/Navbar";
 import "./JobDetails.css";
-import jobData from "../../../data/jobdata";
+import { getJobs } from "../../../data/jobStorage";
 
 function JobDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const job = jobData.find((job) => job.id === Number(id));
+  const jobs = getJobs();
+  const job = jobs.find((job) => job.id === Number(id));
   if (!job) {
     return (
       <div className="job-details-page">

@@ -1,11 +1,20 @@
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 import "./MyApplications.css";
 import Navbar from "../../../components/Navbar/Navbar";
-import applicationData from "../../../data/applicationdata";
 import ApplicationCard from "../../../components/ApplicationCard/ApplicationCard";
 
 function MyApplications() {
-  const navigate = useNavigate();
+  const [applications, setApplications] = useState([]);
+  useEffect(() => {
+    const storedUser = localStorage.getItem("loggedInUser");
+    const loggedInUser = storedUser ? JSON.parse(storedUser) : null;
+    const storedApplications =
+      JSON.parse(localStorage.getItem("applications")) || [];
+    const userApplications = storedApplications.filter(
+      (application) => application.applicantId === loggedInUser?.email,
+    );
+    setApplications(userApplications);
+  }, []);
 
   return (
     <div className="applications-page">
@@ -18,14 +27,20 @@ function MyApplications() {
         <div className="applications-section">
           <h2>Applied Jobs</h2>
           <div className="applications-container">
-            {applicationData.map((app) => (
-              <ApplicationCard
-                key={app.id}
-                title={app.title}
-                date={app.date}
-                status={app.status}
-              />
-            ))}
+            {applications.length > 0 ? (
+              applications.map((app) => (
+                <ApplicationCard
+                  key={app.id}
+                  title={app.title}
+                  date={app.date}
+                  status={app.status}
+                />
+              ))
+            ) : (
+              <p className="no-applications">
+                You haven't applied for any jobs yet.
+              </p>
+            )}
           </div>
         </div>
       </div>

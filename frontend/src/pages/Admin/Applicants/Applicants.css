@@ -1,0 +1,78 @@
+.admin-applicants {
+  min-height: 100vh;
+  background: #05051a;
+  color: #ffffff;
+}
+.applicants-content {
+  padding: 50px 250px 40px;
+}
+.applicants-heading {
+  margin-bottom: 35px;
+}
+.applicants-heading h2 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+.applicants-heading p {
+  color: #b8b8d1;
+}
+.applicants-table {
+  background: #0d0d2b;
+  border: 1px solid #25254a;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.applicants-table-header,
+.applicants-table-row {
+  display: grid;
+  grid-template-columns:
+    1.4fr
+    1.5fr
+    1fr
+    0.7fr;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 22px;
+}
+.applicants-table-header {
+  color: #b8b8d1;
+  font-size: 16px;
+  border-bottom: 1px solid #25254a;
+}
+.applicants-table-row {
+  border-bottom: 1px solid #25254a;
+}
+.applicants-table-row:last-child {
+  border-bottom: none;
+}
+.applicant-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.applicant-avatar {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #7c3aed;
+  color: #ffffff;
+  font-weight: 600;
+}
+.view-applicant-button {
+  width: fit-content;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 7px;
+  background: #7c3aed;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.view-applicant-button:hover {
+  background: #8b5cf6;
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.3);
+}

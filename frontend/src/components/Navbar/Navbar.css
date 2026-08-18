@@ -18,7 +18,8 @@
   display: flex;
   gap: 30px;
   margin-left: 40px;
-  width: 75%;
+  flex: 1;
+  align-items: center;
 }
 .applicant-nav-links a {
   text-decoration: none;
@@ -36,8 +37,50 @@
   color: #ffffff;
   border-bottom: 2px solid #7c3aed;
 }
-.applicant-nav-links .logout-button {
+.navbar-actions {
   margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-right: 150px;
+  flex-shrink: 0;
+}
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.user-avatar {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #7c3aed;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.user-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 80px;
+  flex-shrink: 0;
+}
+.user-name {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+}
+.user-role {
+  color: #b8b8d1;
+  font-size: 14px;
+  margin-top: 4px;
+}
+.applicant-nav-links .logout-button {
   padding: 9px 18px;
   border-radius: 8px;
   border: none;

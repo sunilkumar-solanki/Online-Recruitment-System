@@ -1,0 +1,79 @@
+.admin-applications {
+  min-height: 100vh;
+  background: #05051a;
+  color: #ffffff;
+}
+.applications-content {
+  padding: 50px 250px 40px;
+}
+.applications-heading {
+  margin-bottom: 35px;
+}
+.applications-heading h2 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+.applications-heading p {
+  color: #b8b8d1;
+}
+.applications-table {
+  background: #0d0d2b;
+  border: 1px solid #25254a;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.applications-table-header,
+.applications-table-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1.2fr 1fr 1fr 0.7fr;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 22px;
+}
+.applications-table-header {
+  color: #b8b8d1;
+  font-size: 14px;
+  border-bottom: 1px solid #25254a;
+}
+.applications-table-row {
+  border-bottom: 1px solid #25254a;
+}
+.applications-table-row:last-child {
+  border-bottom: none;
+}
+.applicant-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.applicant-info strong {
+  color: #ffffff;
+  font-size: 15px;
+}
+.application-status {
+  font-weight: 600;
+}
+.application-status.pending {
+  color: #facc15;
+}
+.application-status.shortlisted {
+  color: #4ade80;
+}
+.application-status.rejected {
+  color: #f87171;
+}
+.view-application-button {
+  width: fit-content;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 7px;
+  background: #7c3aed;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.view-application-button:hover {
+  background: #8b5cf6;
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.3);
+}

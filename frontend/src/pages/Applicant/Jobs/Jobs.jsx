@@ -1,13 +1,17 @@
 import "./Jobs.css";
-import jobData from "../../../data/jobdata";
+import { getJobs } from "../../../data/jobStorage";
 import JobCard from "../../../components/JobCard/JobCard";
 import Navbar from "../../../components/Navbar/Navbar";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function Jobs() {
   const [search, setSearch] = useState("");
   const [searchText, setSearchText] = useState("");
-  const filteredJobs = jobData.filter((job) => {
+  const [jobs, setJobs] = useState([]);
+  useEffect(() => {
+    setJobs(getJobs());
+  }, []);
+  const filteredJobs = jobs.filter((job) => {
     const text = searchText.toLowerCase();
 
     return (

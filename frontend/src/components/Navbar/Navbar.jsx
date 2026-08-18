@@ -3,7 +3,14 @@ import "./Navbar.css";
 function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
+  const storedUser = localStorage.getItem("loggedInUser");
+  const user = storedUser ? JSON.parse(storedUser) : null;
+  const isAdmin = user?.role === "Admin";
   const isJobsActive = location.pathname.startsWith("/applicant/job");
+  function handleLogout() {
+    localStorage.removeItem("loggedInUser");
+    navigate("/");
+  }
   return (
     <nav className="applicant-navbar">
       <div className="applicant-logo">
@@ -15,23 +22,70 @@ function Navbar() {
         </p>
       </div>
       <div className="applicant-nav-links">
-        <NavLink
-          to="/applicant/jobs"
-          className={isJobsActive ? "active" : ""}
-        >
-          Jobs
-        </NavLink>
+        {isAdmin ? (
+          <>
+            <NavLink
+              to="/admin/dashboard"
+              className={({ isActive }) => (isActive ? "active" : "")}
+            >
+              Dashboard
+            </NavLink>
 
-        <NavLink
-          to="/applicant/applications"
-          className={({ isActive }) => (isActive ? "active" : "")}
-        >
-          My Applications
-        </NavLink>
+            <NavLink
+              to="/admin/jobs"
+              className={({ isActive }) => (isActive ? "active" : "")}
+            >
+              Jobs
+            </NavLink>
 
-        <button className="logout-button" onClick={() => navigate("/")}>
-          Logout
-        </button>
+            <NavLink
+              to="/admin/applications"
+              className={({ isActive }) => (isActive ? "active" : "")}
+            >
+              Applications
+            </NavLink>
+
+            <NavLink
+              to="/admin/applicants"
+              className={({ isActive }) => (isActive ? "active" : "")}
+            >
+              Applicants
+            </NavLink>
+          </>
+        ) : (
+          <>
+            <NavLink
+              to="/applicant/jobs"
+              className={isJobsActive ? "active" : ""}
+            >
+              Jobs
+            </NavLink>
+
+            <NavLink
+              to="/applicant/applications"
+              className={({ isActive }) => (isActive ? "active" : "")}
+            >
+              My Applications
+            </NavLink>
+          </>
+        )}
+        <div className="navbar-actions">
+          <div className="navbar-user">
+            <div className="user-avatar">
+              {user?.name ? user.name.charAt(0).toUpperCase() : "U"}
+            </div>
+
+            <div className="user-info">
+              <span className="user-name">{user?.name || "User"}</span>
+
+              <span className="user-role">{user?.role || "Applicant"}</span>
+            </div>
+          </div>
+
+          <button className="logout-button" onClick={handleLogout}>
+            Logout
+          </button>
+        </div>
       </div>
     </nav>
   );

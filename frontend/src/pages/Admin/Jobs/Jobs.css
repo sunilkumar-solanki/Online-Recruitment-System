@@ -1,0 +1,98 @@
+.admin-jobs-page {
+  min-height: 100vh;
+  background: #05051a;
+  color: #ffffff;
+}
+.admin-jobs-content {
+  padding-top: 50px;
+  padding-bottom: 40px;
+  padding-left: 250px;
+  padding-right: 250px;
+}
+.admin-jobs-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 35px;
+}
+.admin-jobs-heading h2 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+.admin-jobs-heading p {
+  color: #b8b8d1;
+}
+.add-job-button {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #6d28d9, #8b5cf6);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.add-job-button:hover {
+  background: #8b5cf6;
+  box-shadow: 0 8px 25px rgba(124, 58, 237, 0.3);
+}
+.admin-jobs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.admin-job-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px;
+  background: #0d0d2b;
+  border: 1px solid #25254a;
+  border-radius: 12px;
+  transition: 0.2s;
+}
+.admin-job-card:hover {
+  border-color: #7c3aed;
+}
+.admin-job-info h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+.admin-job-location {
+  color: #b8b8d1;
+  margin-bottom: 8px;
+}
+.admin-job-salary {
+  color: #47ef42;
+  font-size: 15px;
+  font-weight: 600;
+}
+.admin-job-actions {
+  display: flex;
+  gap: 10px;
+}
+.edit-job-button,
+.delete-job-button {
+  padding: 9px 18px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.edit-job-button {
+  border: 1px solid #7c3aed;
+  background: transparent;
+  color: #ffffff;
+}
+.edit-job-button:hover {
+  background: #7c3aed;
+}
+.delete-job-button {
+  border: 1px solid #ef4444;
+  background: transparent;
+  color: #ef4444;
+}
+.delete-job-button:hover {
+  background: #ef4444;
+  color: #ffffff;
+}

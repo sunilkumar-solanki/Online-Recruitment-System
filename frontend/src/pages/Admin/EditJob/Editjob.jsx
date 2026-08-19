@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Navbar from "../../../components/Navbar/Navbar";
-import { getJobs, saveJobs } from "../../../data/jobStorage";
+import { api } from "../../../data/api";
 import "./EditJob.css";
 
 function EditJob() {
@@ -14,38 +14,39 @@ function EditJob() {
   const [description, setDescription] = useState("");
   const [requirements, setRequirements] = useState("");
   useEffect(() => {
-    const jobs = getJobs();
-    const existingJob = jobs.find((job) => job.id === Number(id));
-    if (!existingJob) {
-      return;
-    }
-    setJob(existingJob);
-    setTitle(existingJob.title);
-    setLocation(existingJob.location);
-    setSalary(existingJob.salary);
-    setDescription(existingJob.description);
-    setRequirements(existingJob.requirements.join("\n"));
+    api(`/jobs/${id}`)
+      .then(({ job: data }) => {
+        setJob(data);
+        setTitle(data.title);
+        setLocation(data.location);
+        setSalary(data.salary);
+        setDescription(data.description);
+        setRequirements(data.requirements.join("\n"));
+      })
+      .catch(() => setJob(null));
   }, [id]);
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    const jobs = getJobs();
-    const updatedJobs = jobs.map((item) => {
-      if (item.id === Number(id)) {
-        return {
-          ...item,
+    const requirementList = requirements
+      .split("\n")
+      .map((item) => item.trim())
+      .filter((item) => item !== "");
+    try {
+      await api(`/jobs/${id}`, {
+        method: "PUT",
+        body: JSON.stringify({
           title,
           location,
           salary,
           description,
-          requirements: requirements
-            .split("\n")
-            .filter((item) => item.trim() !== ""),
-        };
-      }
-      return item;
-    });
-    saveJobs(updatedJobs);
-    navigate("/admin/jobs");
+          requirements: requirementList,
+        }),
+      });
+      alert("Job updated successfully!");
+      navigate("/admin/jobs");
+    } catch (err) {
+      alert(err.message);
+    }
   }
   if (!job) {
     return (
@@ -110,6 +111,7 @@ function EditJob() {
               <textarea
                 value={requirements}
                 onChange={(e) => setRequirements(e.target.value)}
+                placeholder="Enter one requirement per line"
                 required
               />
             </div>

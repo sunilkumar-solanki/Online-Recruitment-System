@@ -139,3 +139,15 @@
   background: #8b5cf6;
   box-shadow: 0 6px 20px rgba(124, 58, 237, 0.3);
 }
+.applicant-not-found h2 {
+  color: #ffffff;
+}
+.applicant-not-found p {
+  color: #b8b8d1;
+}
+.applicant-application-row strong {
+  color: #ffffff;
+}
+.applicant-application-row span {
+  color: #b8b8d1;
+}

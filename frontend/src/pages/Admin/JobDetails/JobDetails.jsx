@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Navbar from "../../../components/Navbar/Navbar";
-import { getJobs } from "../../../data/jobStorage";
+import { api } from "../../../data/api";
 import "./JobDetails.css";
 
 function JobDetails() {
@@ -9,9 +9,13 @@ function JobDetails() {
   const navigate = useNavigate();
   const [job, setJob] = useState(null);
   useEffect(() => {
-    const jobs = getJobs();
-    const existingJob = jobs.find((job) => job.id === Number(id));
-    setJob(existingJob || null);
+    api(`/jobs/${id}`)
+      .then(({ job: data }) => {
+        setJob(data);
+      })
+      .catch(() => {
+        setJob(null);
+      });
   }, [id]);
   if (!job) {
     return (
@@ -42,7 +46,7 @@ function JobDetails() {
           </div>
           <button
             className="edit-job-button"
-            onClick={() => navigate(`/admin/jobs/edit/${job.id}`)}
+            onClick={() => navigate(`/admin/jobs/edit/${job._id}`)}
           >
             Edit Job
           </button>

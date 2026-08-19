@@ -76,3 +76,15 @@
   background: #8b5cf6;
   box-shadow: 0 6px 20px rgba(124, 58, 237, 0.3);
 }
+.applicants-loading {
+  min-height: calc(100vh - 75px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.applicants-loading h2 {
+  color: #b8b8d1;
+}
+.no-applicants {
+  color: #b8b8d1;
+}

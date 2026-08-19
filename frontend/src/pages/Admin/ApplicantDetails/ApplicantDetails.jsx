@@ -1,22 +1,44 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Navbar from "../../../components/Navbar/Navbar";
+import { api } from "../../../data/api";
 import "./ApplicantDetails.css";
 
 function ApplicantDetails() {
-  const { email } = useParams();
+  const { id } = useParams();
   const navigate = useNavigate();
+  const [applicant, setApplicant] = useState(null);
   const [applications, setApplications] = useState([]);
-  const applicantEmail = decodeURIComponent(email);
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
-    const storedApplications =
-      JSON.parse(localStorage.getItem("applications")) || [];
-    setApplications(storedApplications);
-  }, []);
-  const applicantApplications = applications.filter(
-    (application) => application.email === applicantEmail,
-  );
-  const applicant = applicantApplications[0];
+    async function loadApplicant() {
+      try {
+        const result = await api(`/admin/applicants/${id}`);
+        setApplicant(result.applicant);
+        setApplications(result.applications || []);
+      } catch (error) {
+        console.error(error);
+        setApplicant(null);
+        setApplications([]);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadApplicant();
+  }, [id]);
+
+  if (loading) {
+    return (
+      <div className="applicant-details-page">
+        <Navbar />
+        <div className="applicant-not-found">
+          <h2>Loading Applicant...</h2>
+        </div>
+      </div>
+    );
+  }
+
   if (!applicant) {
     return (
       <div className="applicant-details-page">
@@ -43,10 +65,10 @@ function ApplicantDetails() {
         <div className="applicant-details-header">
           <div className="applicant-profile">
             <div className="large-applicant-avatar">
-              {(applicant.applicantName || "U").charAt(0).toUpperCase()}
+              {(applicant.name || "U").charAt(0).toUpperCase()}
             </div>
             <div>
-              <h2>{applicant.applicantName || "Unknown Applicant"}</h2>
+              <h2>{applicant.name || "Unknown Applicant"}</h2>
               <p>{applicant.email}</p>
             </div>
           </div>
@@ -56,7 +78,7 @@ function ApplicantDetails() {
           <div className="applicant-info-grid">
             <div>
               <span>Full Name</span>
-              <strong>{applicant.applicantName || "Unknown Applicant"}</strong>
+              <strong>{applicant.name || "Unknown Applicant"}</strong>
             </div>
             <div>
               <span>Email</span>
@@ -64,38 +86,55 @@ function ApplicantDetails() {
             </div>
             <div>
               <span>Phone</span>
-              <strong>{applicant.phone}</strong>
+              <strong>{applicant.phone || "Not provided"}</strong>
             </div>
             <div>
-              <span>Education</span>
-              <strong>{applicant.education}</strong>
-            </div>
-            <div>
-              <span>Experience</span>
-              <strong>{applicant.experience}</strong>
+              <span>Role</span>
+              <strong>{applicant.role || "Applicant"}</strong>
             </div>
             <div>
               <span>Total Applications</span>
-              <strong>{applicantApplications.length}</strong>
+              <strong>
+                {applicant.totalApplications ?? applications.length}
+              </strong>
             </div>
           </div>
         </div>
         <div className="applicant-info-card">
           <h2>Applications</h2>
           <div className="applicant-applications">
-            {applicantApplications.map((application) => (
-              <div className="applicant-application-row" key={application.id}>
-                <div>
-                  <strong>{application.title}</strong>
-                  <span>Applied on: {application.date}</span>
-                </div>
-                <span
-                  className={`application-status ${application.status.toLowerCase()}`}
+            {applications.length > 0 ? (
+              applications.map((application) => (
+                <div
+                  className="applicant-application-row"
+                  key={application._id}
                 >
-                  {application.status}
-                </span>
-              </div>
-            ))}
+                  <div>
+                    <strong>{application.job?.title || "Unknown Job"}</strong>
+                    <span>
+                      {application.job?.location || "Location not available"}
+                    </span>
+                    <span>
+                      Applied on:{" "}
+                      {application.created_at
+                        ? new Date(application.created_at).toLocaleDateString()
+                        : "-"}
+                    </span>
+                  </div>
+                  <span
+                    className={`application-status ${(
+                      application.status || "Pending"
+                    )
+                      .toLowerCase()
+                      .replace(" ", "-")}`}
+                  >
+                    {application.status || "Pending"}
+                  </span>
+                </div>
+              ))
+            ) : (
+              <p>No applications found.</p>
+            )}
           </div>
         </div>
       </div>

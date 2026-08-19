@@ -26,7 +26,7 @@ function MyApplications() {
                 <ApplicationCard
                   key={app._id}
                   title={app.job?.title}
-                  date={new Date(app.createdAt).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}
+                  date={new Date(app.created_at).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}
                   status={app.status}
                 />
               ))

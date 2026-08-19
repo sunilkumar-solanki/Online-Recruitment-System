@@ -1,21 +1,37 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../../../components/Navbar/Navbar";
+import { api } from "../../../data/api";
 import "./Applicants.css";
 
 function Applicants() {
   const navigate = useNavigate();
-  const [applications, setApplications] = useState([]);
+  const [applicants, setApplicants] = useState([]);
+  const [loading, setLoading] = useState(true);
   useEffect(() => {
-    const storedApplications =
-      JSON.parse(localStorage.getItem("applications")) || [];
-    setApplications(storedApplications);
+    async function loadApplicants() {
+      try {
+        const result = await api("/admin/applicants");
+        setApplicants(result.applicants || []);
+      } catch (error) {
+        console.error(error);
+        setApplicants([]);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadApplicants();
   }, []);
-  const applicants = applications.filter(
-    (applicant, index, array) =>
-      index === array.findIndex((item) => item.email === applicant.email),
-  );
-
+  if (loading) {
+    return (
+      <div className="admin-applicants">
+        <Navbar />
+        <div className="applicants-loading">
+          <h2>Loading Applicants...</h2>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="admin-applicants">
       <Navbar />
@@ -32,39 +48,26 @@ function Applicants() {
             <span>Action</span>
           </div>
           {applicants.length > 0 ? (
-            applicants.map((applicant) => {
-              const totalApplications = applications.filter(
-                (application) => application.email === applicant.email,
-              ).length;
-              return (
-                <div className="applicants-table-row" key={applicant.email}>
-                  <div className="applicant-name">
-                    <div className="applicant-avatar">
-                      {(applicant.applicantName || "U").charAt(0).toUpperCase()}
-                    </div>
-                    <strong>
-                      {applicant.applicantName || "Unknown Applicant"}
-                    </strong>
+            applicants.map((applicant) => (
+              <div className="applicants-table-row" key={applicant.id}>
+                <div className="applicant-name">
+                  <div className="applicant-avatar">
+                    {(applicant.name || "U").charAt(0).toUpperCase()}
                   </div>
-                  <span>{applicant.email}</span>
-                  <span>{totalApplications}</span>
-                  <button
-                    className="view-applicant-button"
-                    onClick={() =>
-                      navigate(
-                        `/admin/applicant/${encodeURIComponent(
-                          applicant.email,
-                        )}`,
-                      )
-                    }
-                  >
-                    View
-                  </button>
+                  <strong>{applicant.name || "Unknown Applicant"}</strong>
                 </div>
-              );
-            })
+                <span>{applicant.email}</span>
+                <span>{applicant.totalApplications || 0}</span>
+                <button
+                  className="view-applicant-button"
+                  onClick={() => navigate(`/admin/applicant/${applicant.id}`)}
+                >
+                  View
+                </button>
+              </div>
+            ))
           ) : (
-            <div className="applicants-table-row">
+            <div className="applicants-table-row no-applicants">
               <span>No applicants yet.</span>
               <span>-</span>
               <span>0</span>

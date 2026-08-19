@@ -121,7 +121,7 @@ function App() {
         }
       />
       <Route
-        path="/admin/applicant/:email"
+        path="/admin/applicant/:id"
         element={
           <ProtectedRoute allowedRole="Admin">
             <ApplicantDetails />

@@ -1,34 +1,58 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Navbar from "../../../components/Navbar/Navbar";
+import { api } from "../../../data/api";
 import "./ApplicationDetails.css";
 
 function ApplicationDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [application, setApplication] = useState(null);
+  const [loading, setLoading] = useState(true);
   useEffect(() => {
-    const storedApplications =
-      JSON.parse(localStorage.getItem("applications")) || [];
-    const foundApplication = storedApplications.find(
-      (application) => application.id === Number(id),
-    );
-    setApplication(foundApplication || null);
+    async function loadApplication() {
+      try {
+        const result = await api(`/applications/${id}`);
+        setApplication(result.application);
+      } catch (error) {
+        console.error(error);
+        setApplication(null);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadApplication();
   }, [id]);
-  function handleStatusChange(newStatus) {
-    const storedApplications =
-      JSON.parse(localStorage.getItem("applications")) || [];
-    const updatedApplications = storedApplications.map((application) =>
-      application.id === Number(id)
-        ? { ...application, status: newStatus }
-        : application,
+
+  async function handleStatusChange(newStatus) {
+    try {
+      await api(`/admin/applications/${id}/status`, {
+        method: "PUT",
+        body: JSON.stringify({
+          status: newStatus,
+        }),
+      });
+      navigate("/admin/applications");
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+  function formatDate(date) {
+    if (!date) {
+      return "-";
+    }
+    return new Date(date).toLocaleDateString();
+  }
+
+  if (loading) {
+    return (
+      <div className="application-details-page">
+        <Navbar />
+        <div className="application-not-found">
+          <h2>Loading Application...</h2>
+        </div>
+      </div>
     );
-    localStorage.setItem("applications", JSON.stringify(updatedApplications));
-    setApplication((previousApplication) => ({
-      ...previousApplication,
-      status: newStatus,
-    }));
-    navigate("/admin/applications");
   }
 
   if (!application) {
@@ -57,11 +81,14 @@ function ApplicationDetails() {
         </button>
         <div className="application-details-header">
           <div>
-            <h2>{application.applicantName}</h2>
-            <p>{application.email}</p>
+            <h2>{application.applicant?.name || "Unknown Applicant"}</h2>
+
+            <p>{application.applicant?.email || "-"}</p>
           </div>
           <span
-            className={`application-status ${application.status.toLowerCase()}`}
+            className={`application-status ${application.status
+              ?.toLowerCase()
+              .replace(" ", "-")}`}
           >
             {application.status}
           </span>
@@ -71,43 +98,47 @@ function ApplicationDetails() {
           <div className="application-info-grid">
             <div>
               <span>Applicant</span>
-              <strong>{application.applicantName}</strong>
+              <strong>
+                {application.applicant?.name || "Unknown Applicant"}
+              </strong>
             </div>
             <div>
               <span>Email</span>
-              <strong>{application.email}</strong>
+              <strong>{application.applicant?.email || "-"}</strong>
             </div>
             <div>
               <span>Phone</span>
-              <strong>{application.phone}</strong>
+              <strong>
+                {application.applicant?.phone || application.phone || "-"}
+              </strong>
             </div>
             <div>
               <span>Education</span>
-              <strong>{application.education}</strong>
+              <strong>{application.education || "-"}</strong>
             </div>
             <div>
               <span>Experience</span>
-              <strong>{application.experience}</strong>
+              <strong>{application.experience || "-"}</strong>
             </div>
             <div>
               <span>Resume</span>
-              <strong>{application.resumeName || "No resume uploaded"}</strong>
+              <strong>{application.resume_name || "No resume uploaded"}</strong>
             </div>
             <div>
               <span>Applied For</span>
-              <strong>{application.title}</strong>
+              <strong>{application.job?.title || "-"}</strong>
             </div>
             <div>
               <span>Applied On</span>
-              <strong>{application.date}</strong>
+              <strong>{formatDate(application.created_at)}</strong>
             </div>
             <div>
               <span>Location</span>
-              <strong>{application.location}</strong>
+              <strong>{application.job?.location || "-"}</strong>
             </div>
             <div>
               <span>Salary</span>
-              <strong>{application.salary}</strong>
+              <strong>{application.job?.salary || "-"}</strong>
             </div>
           </div>
         </div>
